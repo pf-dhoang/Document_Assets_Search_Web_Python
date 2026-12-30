@@ -1,0 +1,11 @@
+[server]
+headless = true
+address = "127.0.0.1"
+port = 8602
+baseUrlPath = "documentassets"
+enableXsrfProtection = true
+enableCORS = true
+maxUploadSize = 1
+
+[browser]
+gatherUsageStats = false

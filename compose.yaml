@@ -1,0 +1,15 @@
+services:
+  document-assets-search:
+    build: .
+    image: document-assets-search:v1.0.0
+    container_name: document-assets-search
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:18602:8602"
+    volumes:
+      - ./secrets/.env:/run/secrets/document-assets.env:ro
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,21 @@
+name: document-assets-search
+prefect-version: 3.8.2
+
+# Edit YOUR_GITHUB_OWNER and the work pool name before deploying.
+# Create a Prefect Secret block named document-assets-github-read-token.
+pull:
+  - prefect.deployments.steps.git_clone:
+      repository: https://github.com/YOUR_GITHUB_OWNER/document-assets-search-web-python.git
+      branch: main
+      access_token: "{{ prefect.blocks.secret.document-assets-github-read-token }}"
+
+deployments:
+  - name: github-report
+    entrypoint: prefect/flows.py:document_assets_report
+    work_pool:
+      name: windows-process-pool
+    parameters:
+      parts: ["225917"]
+      facilities: []
+      locations: []
+    schedules: []
